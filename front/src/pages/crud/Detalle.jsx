@@ -31,21 +31,11 @@ useEffect(() => {
                 <div className="row g-0">
 
                     <div className="col-md-4 text-center p-3">
-                        {
-                            personaje.portada
-                                ? (
-                                    <img
-                                        src={`http://localhost:3333/portadas/${personaje.portada}`}
-                                        className="img-fluid rounded"
-                                        alt={personaje.superhero}
-                                    />
-                                )
-                                : (
-                                    <div className="text-muted mt-5">
-                                        Sin portada
-                                    </div>
-                                )
-                        }
+{
+                  personaje?.portada
+                    ? <img width="100px" src={`${import.meta.env.VITE_API_URL}/portadas/${personaje.portada}`} alt="" />
+                    : "Sin portada"
+                }
                     </div>
 
                     <div className="col-md-8">

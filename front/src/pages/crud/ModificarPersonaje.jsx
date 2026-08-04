@@ -31,7 +31,7 @@ data.append("first_appearance", formData.firstAppearance)
             data.append("file", formData.portada[0])
         }
         console.log(token)
-        fetch("http://localhost:3333/api/personajes/" + idPersonaje, {
+        fetch( import.meta.env.VITE_API_URL + "/api/personajes/" + idPersonaje, {
             method: "PUT",
             body: data,
             headers: {
@@ -71,7 +71,7 @@ data.append("first_appearance", formData.firstAppearance)
                         <label className="form-label" >Portada  Anterior:</label>
                         {
                             personaje?.portada
-                                ? <img width="100px" src={`http://localhost:3333/portadas/${personaje.portada}`} alt="" />
+                                 ? <img width="100px" src={`${import.meta.env.VITE_API_URL}/portadas/${personaje.portada}`} alt="" />
                                 : "Sin portada"
                         }
                         <input className="form-control" accept="image/*" type="file" name="portada" {...register("portada")} />
